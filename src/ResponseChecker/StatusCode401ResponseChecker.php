@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace BenjaminFavre\OAuthHttpClient\ResponseChecker;
+namespace Hfig\OAuthHttpClient\ResponseChecker;
 
 use Symfony\Contracts\HttpClient\ResponseInterface;
 

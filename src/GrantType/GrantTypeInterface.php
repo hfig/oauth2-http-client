@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace BenjaminFavre\OAuthHttpClient\GrantType;
+namespace Hfig\OAuthHttpClient\GrantType;
 
 use BenjaminFavre\OAuthHttpClient\Exception\OAuthException;
 

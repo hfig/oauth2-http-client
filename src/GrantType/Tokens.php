@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace BenjaminFavre\OAuthHttpClient\GrantType;
+namespace Hfig\OAuthHttpClient\GrantType;
 
 /**
  * Value object for an access token and a refresh token.

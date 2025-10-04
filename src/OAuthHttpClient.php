@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace BenjaminFavre\OAuthHttpClient;
+namespace Hfig\OAuthHttpClient;
 
-use BenjaminFavre\OAuthHttpClient\GrantType\GrantTypeInterface;
-use BenjaminFavre\OAuthHttpClient\GrantType\RefreshableGrantTypeInterface;
-use BenjaminFavre\OAuthHttpClient\RequestSigner\BearerHeaderRequestSigner;
-use BenjaminFavre\OAuthHttpClient\RequestSigner\RequestSignerInterface;
-use BenjaminFavre\OAuthHttpClient\ResponseChecker\ResponseCheckerInterface;
-use BenjaminFavre\OAuthHttpClient\ResponseChecker\StatusCode401ResponseChecker;
-use BenjaminFavre\OAuthHttpClient\TokensCache\MemoryTokensCache;
-use BenjaminFavre\OAuthHttpClient\TokensCache\TokensCacheInterface;
+use Hfig\OAuthHttpClient\GrantType\GrantTypeInterface;
+use Hfig\OAuthHttpClient\GrantType\RefreshableGrantTypeInterface;
+use Hfig\OAuthHttpClient\RequestSigner\BearerHeaderRequestSigner;
+use Hfig\OAuthHttpClient\RequestSigner\RequestSignerInterface;
+use Hfig\OAuthHttpClient\ResponseChecker\ResponseCheckerInterface;
+use Hfig\OAuthHttpClient\ResponseChecker\StatusCode401ResponseChecker;
+use Hfig\OAuthHttpClient\TokensCache\MemoryTokensCache;
+use Hfig\OAuthHttpClient\TokensCache\TokensCacheInterface;
 use RuntimeException;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 use Symfony\Contracts\HttpClient\ResponseInterface;

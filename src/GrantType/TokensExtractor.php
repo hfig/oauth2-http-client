@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace BenjaminFavre\OAuthHttpClient\GrantType;
+namespace Hfig\OAuthHttpClient\GrantType;
 
-use BenjaminFavre\OAuthHttpClient\Exception\OAuthException;
+use Hfig\OAuthHttpClient\Exception\OAuthException;
 use Symfony\Contracts\HttpClient\Exception\ClientExceptionInterface;
 use Symfony\Contracts\HttpClient\Exception\RedirectionExceptionInterface;
 use Symfony\Contracts\HttpClient\Exception\ServerExceptionInterface;

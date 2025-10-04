@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace BenjaminFavre\OAuthHttpClient\RequestSigner;
+namespace Hfig\OAuthHttpClient\RequestSigner;
 
 interface RequestSignerInterface
 {

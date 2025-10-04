@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace BenjaminFavre\OAuthHttpClient\GrantType;
+namespace Hfig\OAuthHttpClient\GrantType;
 
 /**
  * Implementation of one OAuth grant type that returns a refresh token in addition of the access token.

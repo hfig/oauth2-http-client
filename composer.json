@@ -1,5 +1,5 @@
 {
-    "name": "benjaminfavre/oauth2-http-client",
+    "name": "hfig/oauth2-http-client",
     "description": "A lightweight OAuth 2 decorator for the Symfony HTTP Client.",
     "license": "Apache-2.0",
     "keywords": [
@@ -14,7 +14,10 @@
             "homepage": "https://github.com/BenjaminFavre"
         }
     ],
-    "homepage": "https://github.com/BenjaminFavre/oauth2-http-client",
+    "homepage": "https://github.com/hfig/oauth2-http-client",
+    "replace": {
+        "benjaminfavre/oauth2-http-client": "*"
+    },
     "require": {
         "php": "^8.0",
         "ext-json": "*",
@@ -23,10 +26,10 @@
     },
     "require-dev": {
         "ergebnis/composer-normalize": "^2.28",
-        "phpunit/phpunit": "^9.4.3",
+        "phpunit/phpunit": "^12.4.0",
         "sylius-labs/coding-standard": "^4.2",
-        "symfony/cache": "^6.0",
-        "symfony/http-client": "^6.0",
+        "symfony/cache": "^6.0|^7.0",
+        "symfony/http-client": "^6.0|^7.0",
         "vimeo/psalm": "^6.9.4"
     },
     "provide": {
@@ -34,7 +37,7 @@
     },
     "autoload": {
         "psr-4": {
-            "BenjaminFavre\\OAuthHttpClient\\": "src/"
+            "Hfig\\OAuthHttpClient\\": "src/"
         }
     },
     "config": {

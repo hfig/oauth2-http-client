@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace BenjaminFavre\OAuthHttpClient\TokensCache;
+namespace Hfig\OAuthHttpClient\TokensCache;
 
-use BenjaminFavre\OAuthHttpClient\GrantType\GrantTypeInterface;
-use BenjaminFavre\OAuthHttpClient\GrantType\Tokens;
+use Hfig\OAuthHttpClient\GrantType\GrantTypeInterface;
+use Hfig\OAuthHttpClient\GrantType\Tokens;
 use RuntimeException;
 use Symfony\Contracts\Cache\CacheInterface;
 

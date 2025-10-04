@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace BenjaminFavre\OAuthHttpClient\Exception;
+namespace Hfig\OAuthHttpClient\Exception;
 
 use Symfony\Contracts\HttpClient\Exception\ExceptionInterface;
 
