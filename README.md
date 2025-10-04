@@ -11,14 +11,14 @@ This is why the decorator has been designed such a way that every step of the au
 
 ## Installation
 
-    composer require benjaminfavre/oauth2-http-client
+    composer require hfig/oauth2-http-client
 
 ## Usage
 
 ```php
 use Symfony\Component\HttpClient\HttpClient;
-use BenjaminFavre\OAuthHttpClient\OAuthHttpClient;
-use BenjaminFavre\OAuthHttpClient\GrantType\ClientCredentialsGrantType;
+use Hfig\OAuthHttpClient\OAuthHttpClient;
+use Hfig\OAuthHttpClient\GrantType\ClientCredentialsGrantType;
 
 $httpClient = HttpClient::create(); 
 
@@ -112,9 +112,9 @@ declare(strict_types=1);
 
 namespace App\Sharepoint;
 
-use BenjaminFavre\OAuthHttpClient\GrantType\GrantTypeInterface;
-use BenjaminFavre\OAuthHttpClient\GrantType\Tokens;
-use BenjaminFavre\OAuthHttpClient\GrantType\TokensExtractor;
+use Hfig\OAuthHttpClient\GrantType\GrantTypeInterface;
+use Hfig\OAuthHttpClient\GrantType\Tokens;
+use Hfig\OAuthHttpClient\GrantType\TokensExtractor;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
@@ -163,7 +163,7 @@ services:
 Then, we need to define our cache layer instead of default `in-memory`, by adding the following service definition to `services.yaml`:
 
 ```yaml
-BenjaminFavre\OAuthHttpClient\TokensCache\SymfonyTokensCacheAdapter:
+Hfig\OAuthHttpClient\TokensCache\SymfonyTokensCacheAdapter:
     bind:
         $cache: '@cache.app'
         $cacheKey: 'sharepoint'
@@ -181,12 +181,12 @@ framework:
 Finally, we can define our `OAuthHttpClient` service in `services.yaml` that uses `sharepoint_api.client` and sets configured Redis cache:
 
 ```yaml
-BenjaminFavre\OAuthHttpClient\OAuthHttpClient:
+Hfig\OAuthHttpClient\OAuthHttpClient:
     bind:
         $client: '@sharepoint_api.client'
         $grant: '@App\Sharepoint\CustomClientCredentialsGrantType'
     calls:
-        - [ setCache, [ '@BenjaminFavre\OAuthHttpClient\TokensCache\SymfonyTokensCacheAdapter' ] ]
+        - [ setCache, [ '@Hfig\OAuthHttpClient\TokensCache\SymfonyTokensCacheAdapter' ] ]
 ```
 
 After this, `OAuthHttpClient` service is ready to be used in your application in any other classes:

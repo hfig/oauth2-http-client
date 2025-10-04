@@ -9,6 +9,7 @@ use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 /**
  * Implementation of the OAuth refresh token grant type.
+ *
  * @psalm-api
  */
 class RefreshTokenGrantType implements GrantTypeInterface

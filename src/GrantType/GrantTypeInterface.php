@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Hfig\OAuthHttpClient\GrantType;
 
-use BenjaminFavre\OAuthHttpClient\Exception\OAuthException;
+use Hfig\OAuthHttpClient\Exception\OAuthException;
 
 /**
  * Implementation of one OAuth grant type.
