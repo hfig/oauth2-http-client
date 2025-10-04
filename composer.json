@@ -22,7 +22,8 @@
         "php": "^8.0",
         "ext-json": "*",
         "symfony/cache-contracts": "^3.0",
-        "symfony/http-client-contracts": "^3.0"
+        "symfony/http-client-contracts": "^3.0",
+        "psr/simple-cache": "^3.0"
     },
     "require-dev": {
         "ergebnis/composer-normalize": "^2.28",
