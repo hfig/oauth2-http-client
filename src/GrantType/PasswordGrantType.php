@@ -16,18 +16,6 @@ class PasswordGrantType implements GrantTypeInterface
 {
     use TokensExtractor;
 
-    private HttpClientInterface $client;
-
-    private string $tokenUrl;
-
-    private string $username;
-
-    private string $password;
-
-    private ?string $clientId;
-
-    private ?string $clientSecret;
-
     /**
      * @param HttpClientInterface $client A HTTP client to be used to communicate with the OAuth server.
      * @param string $tokenUrl The full URL of the token endpoint of the OAuth server.
@@ -37,19 +25,15 @@ class PasswordGrantType implements GrantTypeInterface
      * @param string|null $clientSecret The OAuth client secret.
      */
     public function __construct(
-        HttpClientInterface $client,
-        string $tokenUrl,
-        string $username,
-        string $password,
-        ?string $clientId = null,
-        ?string $clientSecret = null,
+        private HttpClientInterface $client,
+        private string $tokenUrl,
+        private string $username,
+        private string $password,
+        private ?string $clientId = null,
+        private ?string $clientSecret = null,
+        private string $scope = ''
     ) {
-        $this->client = $client;
-        $this->tokenUrl = $tokenUrl;
-        $this->username = $username;
-        $this->password = $password;
-        $this->clientId = $clientId;
-        $this->clientSecret = $clientSecret;
+
     }
 
     /**
@@ -71,6 +55,10 @@ class PasswordGrantType implements GrantTypeInterface
                 'client_id' => $this->clientId,
                 'client_secret' => $this->clientSecret,
             ]);
+        }
+
+        if ($this->scope !== '') {
+            $parameters['scope'] = $this->scope;
         }
 
         $response = $this->client->request('POST', $this->tokenUrl, [
