@@ -103,6 +103,10 @@ final class OAuthHttpClient implements HttpClientInterface
     #[\Override]
     public function withOptions(array $options): static
     {
-        return new self($this->client->withOptions($options), $this->grant);
+        $new = new self($this->client->withOptions($options), $this->grant);
+        $new->setSigner($this->signer);
+        $new->setChecker($this->checker);
+        $new->setCache($this->cache);
+        return $new;
     }
 }
