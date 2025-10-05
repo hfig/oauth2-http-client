@@ -1,13 +1,26 @@
 # OAuth 2 decorator for the Symfony HTTP Client
 
-A decorator for the [Symfony HTTP Client](https://symfony.com/doc/current/http_client.html) that helps you call APIs endpoints protected with OAuth 2.
+This is a decorator for the [Symfony HTTP Client](https://symfony.com/doc/current/http_client.html) that helps you call APIs endpoints protected with OAuth 2. It is a fork of the [library of the same name by BejamineFavre](https://github.com/BenjaminFavre/oauth2-http-client).
+
+## Why use this fork?
+
+The **original library** inspects the response for `401 Unauthorized` before returning the request object to the caller. This means the library **forces all calls to be synchronous**. This is obviously undesirable in many cases.
+
+**This library** reimplements the same as an **asynchronous decorator**. It does this using the standard `AsynchronousDecoratorTrait` handling capabilities of the `symfony/http-client` library.
+
+See below for conversion steps.
+
+## Why use this library?
+
 It handles all the authentication protocol with the OAuth 2 server and let you focus solely on making your business API calls.
 
 Designed to be minimalist and lightweight, it has literally no dependency at all, apart the Symfony Contracts of course; and it requires only the PHP JSON extension.
 
-OAuth 2 is a relatively complex protocol which offers to authenticate in a wide variety of manners (called Grant Types in the OAuth jargon).
-This decorator aims to provide all standard Grant Types out of the box. Too often however, the OAuth 2 server you will have to authenticate to will not follow strict OAuth 2 standard.
-This is why the decorator has been designed such a way that every step of the authentication process is customizable.
+The OAuth 2 is protocol enables clients to authenticate in a wide variety of manners (called Grant Types in the OAuth standard).
+
+This decorator aims to provide a minimal implementation of all standard Grant Types out of the box. Too often however, the OAuth 2 server you will have to authenticate to will not follow strict OAuth 2 standard.
+
+But it's easy to add an additional grant type to handle the specific details/requirements of the target service.
 
 ## Installation
 
@@ -20,14 +33,15 @@ use Symfony\Component\HttpClient\HttpClient;
 use Hfig\OAuthHttpClient\OAuthHttpClient;
 use Hfig\OAuthHttpClient\GrantType\ClientCredentialsGrantType;
 
-$httpClient = HttpClient::create(); 
+$httpClient = HttpClient::create();
 
 // Here we will use the client credentials grant type but it could be any other grant type
 $grantType = new ClientCredentialsGrantType(
     $httpClient,
     'https://github.com/login/oauth/access_token', // The OAuth server token URL
     'the-client-id',
-    'the-client-password'
+    'the-client-password',
+    'scope openid email as required' // optional scopes
 );
 
 $httpClient = new OAuthHttpClient($httpClient, $grantType);
@@ -197,3 +211,18 @@ public function __construct(
 ) {
 }
 ```
+
+## Conversion from `benjaminFavre/oauth2-http-client`
+
+To allow for asynchronous processing, the signature for `ResponseCheckerInterface` was changed. If you implemented a custom response checker, this will require alteration.
+
+All other method signatures are unaltered.
+
+For simplicity, all classes are forked and their namespaces changed. Therefore a conversion process looks like this:
+
+```
+composer remove benjaminfavre/oauth2-http-client
+composer require hfig/oauth2-http-client
+```
+
+Then replace all references to `BenjaminFavre\OAuthHttpClient` with `Hfig\OAuthHttpClient`
