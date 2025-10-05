@@ -30,7 +30,6 @@ class ClientCredentialsGrantType implements GrantTypeInterface
         private string $clientSecret,
         private string $scope = '',
     ) {
-  
     }
 
     /**
@@ -42,7 +41,7 @@ class ClientCredentialsGrantType implements GrantTypeInterface
     public function getTokens(): Tokens
     {
         $body = [
-            'grant_type' => 'client_credentials'
+            'grant_type' => 'client_credentials',
         ];
 
         if ($this->scope !== '') {

@@ -15,23 +15,23 @@
         }
     ],
     "homepage": "https://github.com/hfig/oauth2-http-client",
-    "replace": {
-        "benjaminfavre/oauth2-http-client": "*"
-    },
     "require": {
         "php": "^8.0",
         "ext-json": "*",
         "symfony/cache-contracts": "^3.0",
         "symfony/http-client-contracts": "^3.0",
-        "psr/simple-cache": "^3.0"
+        "psr/simple-cache": "^1.0|^2.0|^3.0"
     },
     "require-dev": {
         "ergebnis/composer-normalize": "^2.28",
         "phpunit/phpunit": "^12.4.0",
         "sylius-labs/coding-standard": "^4.2",
-        "symfony/cache": "^6.0|^7.0",
-        "symfony/http-client": "^6.0|^7.0",
-        "vimeo/psalm": "^6.9.4"
+        "symfony/cache": "^6.0|^7.0|^8.0",
+        "vimeo/psalm": "^6.9.4",
+        "symfony/http-client": "^v6.0|^v7.0|^8.0",
+        "symfony/process": "^7.3",
+        "symfony/http-foundation": "^7.3",
+        "symfony/phpunit-bridge": "^7.3"
     },
     "provide": {
         "symfony/http-client-implementation": "^2.3.1"
@@ -45,11 +45,15 @@
         "allow-plugins": {
             "dealerdirect/phpcodesniffer-composer-installer": false,
             "ergebnis/composer-normalize": true
+        },
+        "preferred-install": {
+            "symfony/http-client": "source"
         }
     },
     "scripts": {
         "analyse": "psalm",
         "check-style": "ecs check",
-        "fix-style": "ecs check --fix"
+        "fix-style": "ecs check --fix",
+        "phpunit": "phpunit"
     }
 }

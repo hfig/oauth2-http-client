@@ -12,13 +12,17 @@ use Hfig\OAuthHttpClient\ResponseChecker\ResponseCheckerInterface;
 use Hfig\OAuthHttpClient\ResponseChecker\StatusCode401ResponseChecker;
 use Hfig\OAuthHttpClient\TokensCache\MemoryTokensCache;
 use Hfig\OAuthHttpClient\TokensCache\TokensCacheInterface;
-use RuntimeException;
+use Symfony\Component\HttpClient\AsyncDecoratorTrait;
+use Symfony\Component\HttpClient\Response\AsyncContext;
+use Symfony\Component\HttpClient\Response\AsyncResponse;
+use Symfony\Contracts\HttpClient\ChunkInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 use Symfony\Contracts\HttpClient\ResponseInterface;
-use Symfony\Contracts\HttpClient\ResponseStreamInterface;
 
 final class OAuthHttpClient implements HttpClientInterface
 {
+    use AsyncDecoratorTrait;
+
     private HttpClientInterface $client;
 
     private GrantTypeInterface $grant;
@@ -73,40 +77,40 @@ final class OAuthHttpClient implements HttpClientInterface
     #[\Override]
     public function request(string $method, string $url, array $options = []): ResponseInterface
     {
-        $grant = $this->grant;
+        // Note: this uses Symfony cache semantics: the cache will be populated
+        // (by invoking the Grant's related HTTP request) upon calling get()
+        $tokens = $this->cache->get($this->grant);
+        $this->signer->modify($options, $tokens->getAccessToken());
 
-        for ($tries = 0; $tries < 2; ++$tries) {
-            $tokens = $this->cache->get($grant);
-            $this->signer->modify($options, $tokens->getAccessToken());
-            $response = $this->client->request($method, $url, $options);
+        // check for 401 failure asynchronously
+        $passthru = function (ChunkInterface $chunk, AsyncContext $context) use ($method, $url, $options, &$tokens): \Generator {
+            if ($chunk->isFirst()) {
+                if ($this->checker->hasAuthenticationFailed($chunk, $context)) {
+                    $this->cache->clear();
 
-            if (!$this->checker->hasAuthenticationFailed($response)) {
-                return $response;
+                    if ($this->grant instanceof RefreshableGrantTypeInterface && ($refreshToken = $tokens->getRefreshToken()) !== null) {
+                        $this->grant = $this->grant->getRefreshTokenGrant($refreshToken);
+                    }
+
+                    // retry
+                    $tokens = $this->cache->get($this->grant);
+                    $this->signer->modify($options, $tokens->getAccessToken());
+
+                    // this is adapted from RetryableHttpClient
+                    $context->getResponse()->cancel();
+                    $context->replaceRequest($method, $url, $options);
+
+                    // TBD - if we need to passthru() on this context
+                    //$context->passthru();
+
+                    // nothing to yield
+                    return;
+                }
             }
 
-            $this->cache->clear();
+            yield $chunk;
+        };
 
-            if ($grant instanceof RefreshableGrantTypeInterface && ($refreshToken = $tokens->getRefreshToken()) !== null) {
-                $grant = $grant->getRefreshTokenGrant($refreshToken);
-            }
-        }
-
-        throw new RuntimeException();
-    }
-
-    #[\Override]
-    public function stream($responses, ?float $timeout = null): ResponseStreamInterface
-    {
-        return $this->client->stream($responses, $timeout);
-    }
-
-    #[\Override]
-    public function withOptions(array $options): static
-    {
-        $new = new self($this->client->withOptions($options), $this->grant);
-        $new->setSigner($this->signer);
-        $new->setChecker($this->checker);
-        $new->setCache($this->cache);
-        return $new;
+        return new AsyncResponse($this->client, $method, $url, $options, $passthru);
     }
 }

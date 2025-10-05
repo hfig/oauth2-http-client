@@ -31,9 +31,8 @@ class PasswordGrantType implements GrantTypeInterface
         private string $password,
         private ?string $clientId = null,
         private ?string $clientSecret = null,
-        private string $scope = ''
+        private string $scope = '',
     ) {
-
     }
 
     /**
