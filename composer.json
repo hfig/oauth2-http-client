@@ -1,11 +1,12 @@
 {
     "name": "hfig/oauth2-http-client",
-    "description": "A lightweight OAuth 2 decorator for the Symfony HTTP Client.",
+    "description": "An asynchronous, lightweight OAuth 2 decorator for the Symfony HTTP Client.",
     "license": "Apache-2.0",
     "keywords": [
         "symfony",
         "oauth",
-        "http-client"
+        "http-client",
+        "asynchronous"
     ],
     "authors": [
         {
