@@ -216,7 +216,7 @@ public function __construct(
 
 To allow for asynchronous processing, the signature for `ResponseCheckerInterface` was changed. If you implemented a custom response checker, this will require alteration.
 
-All other method signatures are unaltered.
+All other interface signatures are unaltered.
 
 For simplicity, all classes are forked and their namespaces changed. Therefore a conversion process looks like this:
 
@@ -225,4 +225,11 @@ composer remove benjaminfavre/oauth2-http-client
 composer require hfig/oauth2-http-client
 ```
 
-Then replace all references to `BenjaminFavre\OAuthHttpClient` with `Hfig\OAuthHttpClient`
+Then replace all references to `BenjaminFavre\OAuthHttpClient` with `Hfig\OAuthHttpClient`.
+
+Note there are minor other differences from upstream:
+
+* `scope` support added to `client_credentials` and `password` grant. This adds an optional parameter to their constructors signature.
+* Add `psr/simple-cache` token cache implementation
+* Client implementation uses `DecoratorTrait` which incidentally fixes incomplete clone returned from `withOptions()`
+
