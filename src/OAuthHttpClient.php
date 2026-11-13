@@ -83,28 +83,35 @@ final class OAuthHttpClient implements HttpClientInterface
         $this->signer->modify($options, $tokens->getAccessToken());
 
         // check for 401 failure asynchronously
-        $passthru = function (ChunkInterface $chunk, AsyncContext $context) use ($method, $url, $options, &$tokens): \Generator {
+        $depth = 0;
+        $passthru = function (ChunkInterface $chunk, AsyncContext $context) use ($method, $url, $options, &$tokens, &$depth): \Generator {
             if ($chunk->isFirst()) {
+                
                 if ($this->checker->hasAuthenticationFailed($chunk, $context)) {
-                    $this->cache->clear();
 
-                    if ($this->grant instanceof RefreshableGrantTypeInterface && ($refreshToken = $tokens->getRefreshToken()) !== null) {
-                        $this->grant = $this->grant->getRefreshTokenGrant($refreshToken);
+                    // only try once to get a new token
+                    if ($depth === 0) {
+                        $depth = 1;
+                        $this->cache->clear();
+
+                        if ($this->grant instanceof RefreshableGrantTypeInterface && ($refreshToken = $tokens->getRefreshToken()) !== null) {
+                            $this->grant = $this->grant->getRefreshTokenGrant($refreshToken);
+                        }
+
+                        // retry
+                        $tokens = $this->cache->get($this->grant);
+                        $this->signer->modify($options, $tokens->getAccessToken());
+
+                        // this is adapted from RetryableHttpClient
+                        $context->getResponse()->cancel();
+                        $context->replaceRequest($method, $url, $options);
+
+                        // TBD - if we need to passthru() on this context
+                        //$context->passthru();
+
+                        // nothing to yield
+                        return;
                     }
-
-                    // retry
-                    $tokens = $this->cache->get($this->grant);
-                    $this->signer->modify($options, $tokens->getAccessToken());
-
-                    // this is adapted from RetryableHttpClient
-                    $context->getResponse()->cancel();
-                    $context->replaceRequest($method, $url, $options);
-
-                    // TBD - if we need to passthru() on this context
-                    //$context->passthru();
-
-                    // nothing to yield
-                    return;
                 }
             }
 
